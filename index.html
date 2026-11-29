@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Detective | The Mystery House</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Serif+Display&display=swap');
+:root{--navy:#172b45;--navy2:#243e5b;--cream:#fff8e9;--paper:#fffdf7;--brown:#8a6246;--tan:#ead8bd;--gold:#f1bd62;--green:#66866b;--red:#bd6b5d;--ink:#263548;--muted:#718096}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Nunito,Arial,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0} .app{max-width:1120px;margin:auto;padding:22px 18px 50px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:11px;color:var(--navy);font-weight:900;letter-spacing:.3px}.brand-icon{width:45px;height:45px;border-radius:15px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:24px;box-shadow:0 5px 0 #0d1d30}.stats{display:flex;gap:9px;flex-wrap:wrap}.pill{background:white;border:1px solid #efe4d1;border-radius:30px;padding:8px 13px;font-size:13px;font-weight:800;color:var(--navy)}
+.screen{display:none}.screen.active{display:block}.hero{background:var(--navy);color:white;border-radius:28px;padding:35px;display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center;overflow:hidden;box-shadow:0 10px 0 #d9c7aa}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:2px;font-weight:900;text-transform:uppercase}.hero h1{font:48px/1.05 'DM Serif Display',Georgia,serif;margin:12px 0}.hero p{color:#d8e1e9;line-height:1.7;max-width:520px}.main-btn,.secondary-btn{border-radius:14px;padding:13px 20px;font-weight:900;margin-top:10px}.main-btn{background:var(--gold);color:var(--navy);box-shadow:0 4px 0 #bd8b3e}.secondary-btn{background:#e9ddc9;color:var(--navy)}.hero-art{min-height:230px;display:grid;place-items:center;position:relative}.house{font-size:150px;filter:drop-shadow(0 10px 0 #0e1c2c);transform:rotate(-3deg)}.floating{position:absolute;background:var(--cream);color:var(--navy);padding:9px 12px;border-radius:12px;font-weight:900;box-shadow:0 4px 0 #c9b99f}.f1{top:20px;right:8px}.f2{bottom:18px;left:5px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 14px}.section-head h2{font:30px 'DM Serif Display',Georgia,serif;color:var(--navy);margin:0}.section-head p{color:var(--muted);margin:4px 0 0;font-size:14px}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.room{background:var(--paper);border:2px solid #eee1cd;border-radius:22px;padding:19px;text-align:left;color:var(--navy);transition:.18s;box-shadow:0 5px 0 #e5d5bd}.room:hover{transform:translateY(-3px)}.room-art{height:118px;border-radius:16px;display:grid;place-items:center;font-size:67px;margin-bottom:14px;background:#f3e7d5}.room:nth-child(2) .room-art{background:#e8e9f1}.room:nth-child(3) .room-art{background:#e5eddc}.room h3{margin:0 0 4px;font-size:19px}.room p{margin:0;color:var(--muted);font-size:13px}.progress{height:7px;background:#eee5d8;border-radius:10px;margin-top:13px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green);width:0}
+.panel{background:var(--paper);border:1px solid #eee1cd;border-radius:24px;padding:24px;box-shadow:0 5px 0 #e7d8c2}.back{background:transparent;color:var(--brown);font-weight:900;padding:7px 0;margin-bottom:8px}.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.case-card{border:1px solid #eadcc7;background:#fff;border-radius:17px;padding:15px;text-align:left;color:var(--navy);min-height:125px}.case-card:disabled{opacity:.55;cursor:not-allowed}.case-card .num{font-size:11px;color:var(--brown);font-weight:900;letter-spacing:1px}.case-card strong{display:block;margin:7px 0;font-size:15px}.case-card small{color:var(--muted)}.tag{display:inline-block;background:#f4ead9;color:#77583f;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:900}
+.game-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.game-title{font:30px 'DM Serif Display',Georgia,serif;color:var(--navy);margin:0}.story{background:#f7efdf;border-radius:16px;padding:17px;line-height:1.7;margin:15px 0}.clues{display:grid;gap:8px;margin:12px 0}.clue{background:white;border:1px dashed #d8c4a7;border-radius:12px;padding:10px 13px;font-size:14px}.question{font-weight:900;font-size:18px;margin:17px 0 12px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{background:white;border:2px solid #e8ddcd;color:var(--navy);border-radius:13px;padding:12px;text-align:left;font-weight:800}.answer:hover{border-color:var(--brown)}.answer.correct{background:#e7f1e5;border-color:var(--green)}.answer.wrong{background:#f9e9e5;border-color:var(--red)}.feedback{min-height:28px;font-weight:900;margin:14px 0}.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}.game-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.word-input{width:100%;padding:13px;border:2px solid #e8ddcd;border-radius:12px;font:inherit;margin:5px 0 10px}.tiny{font-size:12px;color:var(--muted)}.result{text-align:center;padding:32px}.result .big{font-size:75px}.result h2{font:36px 'DM Serif Display',Georgia,serif;color:var(--navy)}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding:25px}.hero h1{font-size:39px}.hero-art{min-height:150px}.house{font-size:110px}.rooms{grid-template-columns:1fr}.room{display:grid;grid-template-columns:100px 1fr;gap:12px;align-items:center}.room-art{height:90px;margin:0;grid-row:span 3;font-size:50px}.case-grid{grid-template-columns:1fr 1fr}.answers{grid-template-columns:1fr}.section-head h2{font-size:25px}}
+@media(max-width:390px){.case-grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="brand"><div class="brand-icon">🔎</div><div>ENGLISH DETECTIVE<br><small style="font-weight:700;color:#8a6246">THE MYSTERY HOUSE</small></div></div>
+  <div class="stats"><div class="pill">⭐ Score: <span id="score">0</span></div><div class="pill">🗂️ Solved: <span id="solved">0</span>/18</div></div>
+</header>
+
+<section id="home" class="screen active">
+  <div class="hero">
+    <div><div class="eyebrow">A language learning adventure</div><h1>Welcome,<br>Detective!</h1><p>Something strange is happening in this house. Read the clues, solve each case, and sharpen your English vocabulary along the way.</p><button class="main-btn" onclick="show('rooms')">Start investigating →</button></div>
+    <div class="hero-art"><div class="house">🏡</div><div class="floating f1">18 cases to solve</div><div class="floating f2">🕵️ Your mission starts here!</div></div>
+  </div>
+  <div class="section-head"><div><h2>Your Mission</h2><p>Explore each location and solve six cases.</p></div></div>
+  <div class="panel"><b>How to play</b><p class="tiny" style="line-height:1.8">1. Choose a location. &nbsp; 2. Select a case. &nbsp; 3. Read the story and clues. &nbsp; 4. Answer the challenge. &nbsp; 5. Earn points and continue!</p></div>
+</section>
+
+<section id="rooms" class="screen">
+  <div class="section-head"><div><h2>Choose a Location</h2><p>Where should we investigate first?</p></div></div>
+  <div class="rooms" id="roomCards"></div>
+</section>
+
+<section id="cases" class="screen">
+  <button class="back" onclick="show('rooms')">← All locations</button>
+  <div class="section-head"><div><h2 id="roomHeading">Living Room</h2><p>Choose one of the cases below.</p></div></div>
+  <div class="panel"><div class="case-grid" id="caseCards"></div></div>
+</section>
+
+<section id="game" class="screen">
+  <button class="back" onclick="show('cases')">← Back to cases</button>
+  <div class="panel">
+    <div class="game-top"><span class="tag" id="gameTag">LIVING ROOM · CASE 1</span><span class="tiny" id="gameProgress">20 points for each case</span></div>
+    <h2 class="game-title" id="gameTitle">The Missing Remote</h2>
+    <div class="story" id="story"></div>
+    <b>Detective's clues</b><div class="clues" id="clues"></div>
+    <div class="question" id="question"></div>
+    <div id="activity"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="game-actions"><span class="tiny" id="attemptTip">Think carefully before you answer.</span><button class="main-btn" id="nextBtn" style="display:none" onclick="nextCase()">Next case →</button></div>
+  </div>
+</section>
+
+<section id="results" class="screen">
+  <div class="panel result"><div class="big">🏆</div><div class="eyebrow">Mission completed</div><h2>Great detective work!</h2><p>You have investigated all 18 cases in The Mystery House.</p><h2><span id="finalScore">0</span> / 360</h2><p id="finalMessage"></p><button class="main-btn" onclick="restart()">Play again</button></div>
+</section>
+</div>
+<script>
+const rooms=[
+{name:'Living Room',emoji:'🛋️',desc:'Look around the family room.',cases:[
+['The Missing Remote','Read the Clues','The television is off, but someone watched a movie last night. The remote is missing.','The sofa cushions are messy.','A small black object is beside the sofa.','Where is the remote?',['Under the sofa','In the kitchen','On the roof','In the garden'],0],
+['The Broken Vase','Arrange the Words','A vase is broken near the table. A note says what happened.','The vase was on the table.','A ball is beside the window.','Choose the correct sentence.',['The ball hit the vase.','The vase hit the ball.','The window drank water.','The table is running.'],0],
+['The Missing Photo','Word Puzzle','A family photo is not on the shelf. Find the word that completes the clue.','The photo was next to a flower.','The shelf is dusty, but one space is clean.','Which word means a picture of people?',['Photograph','Footprint','Curtain','Pillow'],0],
+['The Secret Letter','Find the Clues','You find a letter behind a book. It says: “Meet me where we sit together.”','There are four chairs around a table.','The letter is inside the living room.','Where should the detective look next?',['At the dining table','In the shower','Under the bed','In the garden'],0],
+['The Disappearing Wallet','Guess the Object','A wallet is missing. The owner describes it to you.','It is small and made of leather.','People keep money and cards inside it.','What object is missing?',['Wallet','Plate','Lamp','Broom'],0],
+['The Strange Footprints','Match the Clues','You see small footprints near the window. Follow the most logical clue.','The footprints are wet.','It rained this morning.','What probably made the footprints wet?',['Someone walked in from outside','Someone cooked dinner','Someone read a book','Someone turned on a lamp'],0]]},
+{name:'Bedroom',emoji:'🛏️',desc:'Search the bedroom carefully.',cases:[
+['The Missing Diary','Vocabulary Match','A diary has disappeared from the bedside table. Read the description.','It has many pages.','People write personal thoughts in it.','Which word has the same meaning as a personal journal?',['Diary','Blanket','Mirror','Drawer'],0],
+['The Messy Wardrobe','Categorize the Words','Clothes are scattered around the bedroom. Find the item that belongs in a wardrobe.','A wardrobe is used to store clothes.','You wear this item on your feet.','Which item belongs in the wardrobe?',['Socks','Spoon','Pillowcase','Flowerpot'],0],
+['The Lost Necklace','Complete the Sentence','A necklace is missing. Complete the sentence using the correct word.','The necklace is a piece of jewellery.','It is usually worn around the neck.','She wears a necklace ___ her neck.',['around','between','under','behind'],0],
+['The Unmade Bed','Arrange the Words','The bed looks untidy. Choose the sentence that describes the room.','The blanket is on the floor.','The pillows are not arranged.','Which sentence is correct?',['The bed is messy.','The bed is swimming.','The pillows are cooking.','The blanket is singing.'],0],
+['The Mysterious Alarm','Listen and Choose','Listen to the sentence and answer the question.','Use the Listen button to hear the sentence.','The sentence mentions a time in the morning.','What time does the alarm ring?',['At six o’clock','At nine o’clock','At twelve o’clock','At three o’clock'],0,'My alarm rings at six o’clock every morning.'],
+['The Hidden Key','Find the Hidden Object','A key is hidden somewhere in the bedroom. Read the clues.','It is made of metal.','You use it to open a door.','Which object are you looking for?',['A key','A comb','A towel','A book'],0]]},
+{name:'Garden',emoji:'🌳',desc:'Investigate the garden outside.',cases:[
+['The Missing Flower','Vocabulary Match','A flower has disappeared from the garden. Find the correct description.','It grows in the soil.','It can have colourful petals.','Which word describes the colourful part of a plant?',['Petal','Root','Stone','Branch'],0],
+['The Broken Plant Pot','Complete the Sentence','A plant pot is broken near the garden path. Complete the sentence.','The pot was made of clay.','It fell onto the hard ground.','The plant pot fell ___ the ground.',['onto','inside','between','above'],0],
+['The Garden Footprints','Match the Clues','There are tiny footprints near the flower bed.','The footprints are very small.','A rabbit was seen near the garden.','Which animal may have made them?',['A rabbit','An elephant','A whale','A horse'],0],
+['The Missing Watering Can','Guess the Object','The plants look dry. The watering can is missing.','You fill it with water.','You use it to water plants.','What object are you looking for?',['Watering can','Backpack','Teapot','Lunch box'],0],
+['The Secret Garden Note','Word Puzzle','A note is hidden under a garden stone. Complete the phrase.','The note says: “Please ___ the flowers.”','The garden needs care.','Choose the best verb.',['water','read','wear','drive'],0],
+['The Disappearing Bird','Read and Find','A bird was sitting on a tree branch, but now it is gone.','The bird has wings.','It can fly from tree to tree.','What can the bird do?',['Fly','Swim underwater','Drive a car','Open a cupboard'],0]]}
+];
+let score=0, solved=new Set(), currentRoom=0, currentCase=0, answered=false;
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(id==='rooms')renderRooms();if(id==='cases')renderCases()}
+function renderRooms(){document.getElementById('roomCards').innerHTML=rooms.map((r,i)=>{let count=[...solved].filter(x=>x.startsWith(i+'-')).length;return `<button class="room" onclick="openRoom(${i})"><div class="room-art">${r.emoji}</div><h3>${r.name}</h3><p>${r.desc}</p><div class="tiny">${count}/6 cases solved</div><div class="progress"><span style="width:${count/6*100}%"></span></div></button>`}).join('')}
+function openRoom(i){currentRoom=i;show('cases')}
+function renderCases(){let r=rooms[currentRoom];document.getElementById('roomHeading').textContent=r.emoji+' '+r.name;document.getElementById('caseCards').innerHTML=r.cases.map((c,i)=>{let done=solved.has(currentRoom+'-'+i);return `<button class="case-card" onclick="startCase(${i})"><span class="num">CASE ${String(i+1).padStart(2,'0')}</span><strong>${done?'✓ ':''}${c[0]}</strong><span class="tag">${c[1]}</span><br><small>${done?'Solved · 20 points':'Tap to investigate'}</small></button>`}).join('')}
+function startCase(i){currentCase=i;answered=false;let c=rooms[currentRoom].cases[i];document.getElementById('gameTag').textContent=rooms[currentRoom].name.toUpperCase()+' · CASE '+(i+1);document.getElementById('gameTitle').textContent=c[0];document.getElementById('story').textContent=c[2];document.getElementById('clues').innerHTML='<div class="clue">🔍 '+c[3]+'</div><div class="clue">🔍 '+c[4]+'</div>';document.getElementById('question').textContent=c[5];document.getElementById('feedback').textContent='';document.getElementById('feedback').className='feedback';document.getElementById('nextBtn').style.display='none';document.getElementById('attemptTip').textContent='Choose the best answer. You can try again!';let acts=document.getElementById('activity');if(c[1]==='Listen and Choose'){acts.innerHTML='<button class="secondary-btn" onclick="speakText()">🔊 Listen to the sentence</button><div class="answers" id="answerList"></div>'; }else{acts.innerHTML='<div class="answers" id="answerList"></div>'}document.getElementById('answerList').innerHTML=c[6].map((a,j)=>`<button class="answer" onclick="checkAnswer(${j},this)">${String.fromCharCode(65+j)}. ${a}</button>`).join('');show('game')}
+function speakText(){let text=rooms[currentRoom].cases[currentCase][8];if('speechSynthesis'in window){let u=new SpeechSynthesisUtterance(text);u.lang='en-US';speechSynthesis.speak(u)}else{document.getElementById('feedback').textContent='Audio is not supported in this browser. Read the sentence: '+text}}
+function checkAnswer(j,el){if(answered)return;let c=rooms[currentRoom].cases[currentCase];if(j===c[7]){answered=true;el.classList.add('correct');let key=currentRoom+'-'+currentCase;if(!solved.has(key)){solved.add(key);score+=20;updateStats()}document.getElementById('feedback').textContent='Excellent! Correct answer. You earned 20 points! ⭐';document.getElementById('feedback').className='feedback good';document.getElementById('nextBtn').style.display='inline-block';document.getElementById('attemptTip').textContent='Case solved! Continue when you are ready.';document.querySelectorAll('.answer').forEach(b=>b.disabled=true)}else{el.classList.add('wrong');document.getElementById('feedback').textContent='Not quite. Read the clues again and try another answer.';document.getElementById('feedback').className='feedback bad';setTimeout(()=>el.classList.remove('wrong'),650)}}
+function updateStats(){document.getElementById('score').textContent=score;document.getElementById('solved').textContent=solved.size}
+function nextCase(){if(solved.size===18){document.getElementById('finalScore').textContent=score;document.getElementById('finalMessage').textContent='You solved every case. Keep practising your English!';show('results');return}let r=rooms[currentRoom];let next=r.cases.findIndex((c,i)=>!solved.has(currentRoom+'-'+i));if(next!==-1){startCase(next)}else{show('rooms')}}
+function restart(){score=0;solved.clear();updateStats();show('home')}
+renderRooms();
+</script>
+</body>
+</html>
